@@ -741,4 +741,87 @@ Cheers!`
       tiltInner.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
     });
   }
+
+  // =========================================================
+  // FLOATING PARTICLES CANVAS (BooyahHub-Inspired 60fps Motion)
+  // =========================================================
+  function initParticles() {
+    const canvas = document.getElementById('particles-canvas');
+    if (!canvas) return;
+
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const ctx = canvas.getContext('2d');
+    let W, H;
+    let particles = [];
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const isDark = () => document.documentElement.classList.contains('dark');
+
+    class Particle {
+      constructor() {
+        this.reset(true);
+      }
+      reset(initial = false) {
+        this.x = Math.random() * W;
+        this.y = initial ? Math.random() * H : H + 12;
+        this.r = Math.random() * 2 + 0.8;
+        this.vx = (Math.random() - 0.5) * 0.45;
+        this.vy = -(Math.random() * 0.65 + 0.25);
+        this.alpha = Math.random() * 0.5 + 0.25;
+        this.colorType = Math.random() > 0.65 ? 'cyan' : 'blue';
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= 0.0016;
+        if (this.y < -15 || this.alpha <= 0) {
+          this.reset(false);
+        }
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, this.alpha);
+        
+        const dark = isDark();
+        if (dark) {
+          ctx.fillStyle = this.colorType === 'cyan' ? '#38BDF8' : '#0EA5E9';
+          ctx.shadowColor = this.colorType === 'cyan' ? '#00E5FF' : '#0284C7';
+          ctx.shadowBlur = 5;
+        } else {
+          ctx.fillStyle = this.colorType === 'cyan' ? '#00A3FF' : '#0284C7';
+        }
+
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    const count = window.innerWidth < 768 ? 35 : 65;
+    particles = [];
+    for (let i = 0; i < count; i++) {
+      particles.push(new Particle());
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, W, H);
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+  initParticles();
 });

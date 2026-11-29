@@ -34,8 +34,8 @@
   <meta name="twitter:image" content="./assets/images/hero_portrait.jpg">
   <meta name="twitter:image:alt" content="Tersiqo Alfarezel — Systems Analyst &amp; Full-Stack Developer">
 
-  <!-- Crisp SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563EB'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='18' fill='%23FFFFFF'%3ET%3C/text%3E%3C/svg%3E">
+  <!-- Crisp SVG Favicon (Layered Architecture Icon) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230EA5E9'/%3E%3Cstop offset='100%25' stop-color='%230284C7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23grad)'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' transform='translate(4, 4)'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5z'/%3E%3Cpath d='M2 17l10 5 10-5'/%3E%3Cpath d='M2 12l10 5 10-5'/%3E%3C/g%3E%3C/svg%3E">
 
   <!-- Schema.org Structured Data (JSON-LD) for Search Engines & Recruiter Indexing -->
   <script type="application/ld+json">
@@ -182,12 +182,26 @@
       theme: {
         extend: {
           colors: {
+            blue: {
+              50: '#F0F9FF',
+              100: '#E0F2FE',
+              200: '#BAE6FD',
+              300: '#7DD3FC',
+              400: '#38BDF8',
+              500: '#0EA5E9',
+              600: '#0284C7',
+              700: '#0369A1',
+              800: '#075985',
+              900: '#0C4A6E',
+              950: '#082F49'
+            },
             brand: {
               bg: '#F8FAFC',
               surface: '#FFFFFF',
               card: '#FFFFFF',
               border: '#E2E8F0',
-              blue: '#2563EB',
+              blue: '#0284C7',
+              cyan: '#0EA5E9',
               text: '#0F172A',
               muted: '#64748B'
             }
@@ -253,9 +267,9 @@
         inset 0 0 20px 0 rgba(255, 255, 255, 0.4);
 
       --lg-shadow-hover:
-        0 22px 48px -12px rgba(37, 99, 235, 0.12),
+        0 22px 48px -12px rgba(2, 132, 199, 0.12),
         0 4px 12px -2px rgba(15, 23, 42, 0.06),
-        0 0 0 1px rgba(37, 99, 235, 0.22),
+        0 0 0 1px rgba(2, 132, 199, 0.22),
         inset 0 1.5px 0 0 rgba(255, 255, 255, 1),
         inset 1px 0 0 0 rgba(255, 255, 255, 0.9),
         inset 0 -1px 1px 0 rgba(148, 163, 184, 0.25),
@@ -323,9 +337,9 @@
     }
     .nav-link-liquid:hover {
       background: rgba(255, 255, 255, 0.62);
-      color: #2563EB;
+      color: #0284C7;
       box-shadow:
-        0 4px 14px -4px rgba(37, 99, 235, 0.14),
+        0 4px 14px -4px rgba(2, 132, 199, 0.14),
         inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
     [data-theme-mode="original"] .nav-link-liquid:hover {
@@ -463,8 +477,8 @@
       background: var(--lg-surface-hover);
       transform: translateY(-2px) translateZ(0);
       box-shadow:
-        0 16px 34px -10px rgba(37, 99, 235, 0.16),
-        0 0 0 1px rgba(37, 99, 235, 0.25),
+        0 16px 34px -10px rgba(2, 132, 199, 0.16),
+        0 0 0 1px rgba(2, 132, 199, 0.25),
         inset 0 1.5px 0 rgba(255, 255, 255, 1),
         inset 0 -1px 1px rgba(125, 211, 252, 0.58);
     }
@@ -525,13 +539,13 @@
     .btn-primary {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(180deg, rgba(59, 130, 246, 0.94) 0%, rgba(37, 99, 235, 0.98) 100%) !important;
-      border: 1px solid rgba(147, 197, 253, 0.55);
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.94) 0%, rgba(2, 132, 199, 0.98) 100%) !important;
+      border: 1px solid rgba(125, 211, 252, 0.55);
       box-shadow:
-        0 12px 28px -8px rgba(37, 99, 235, 0.52),
+        0 12px 28px -8px rgba(2, 132, 199, 0.52),
         0 2px 6px -2px rgba(15, 23, 42, 0.14),
         inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
-        inset 0 -1.5px 2px rgba(29, 78, 216, 0.45);
+        inset 0 -1.5px 2px rgba(3, 105, 161, 0.45);
       transition: all 0.26s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .btn-primary::before {
@@ -545,7 +559,7 @@
       transform: translateY(-2px);
       filter: brightness(1.06);
       box-shadow:
-        0 18px 36px -8px rgba(37, 99, 235, 0.62),
+        0 18px 36px -8px rgba(2, 132, 199, 0.62),
         0 4px 10px -2px rgba(15, 23, 42, 0.16),
         inset 0 1.5px 0 rgba(255, 255, 255, 0.62);
     }
@@ -553,7 +567,7 @@
       transform: translateY(0) scale(0.98);
     }
     [data-theme-mode="original"] .btn-primary {
-      background: #2563EB !important;
+      background: #0284C7 !important;
       border-color: transparent;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
     }
@@ -575,11 +589,11 @@
       transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .liquid-chip-interactive:hover {
-      background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%);
+      background: linear-gradient(180deg, #0EA5E9 0%, #0284C7 100%);
       color: #FFFFFF;
-      border-color: rgba(147, 197, 253, 0.65);
+      border-color: rgba(125, 211, 252, 0.65);
       box-shadow:
-        0 8px 18px -4px rgba(37, 99, 235, 0.42),
+        0 8px 18px -4px rgba(2, 132, 199, 0.42),
         inset 0 1px 0 rgba(255, 255, 255, 0.45);
       transform: translateY(-2px);
     }
@@ -593,28 +607,28 @@
        LIQUID ACTION BUTTONS (Live Demo & View Case Study)
        ===================================================================== */
     .liquid-btn-primary {
-      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
+      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
       color: #FFFFFF !important;
-      border: 1px solid rgba(147, 197, 253, 0.45) !important;
+      border: 1px solid rgba(125, 211, 252, 0.45) !important;
       box-shadow:
-        0 4px 14px -3px rgba(37, 99, 235, 0.38),
-        0 0 0 1px rgba(37, 99, 235, 0.2),
+        0 4px 14px -3px rgba(2, 132, 199, 0.38),
+        0 0 0 1px rgba(2, 132, 199, 0.2),
         inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
       transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
       cursor: pointer;
     }
     .liquid-btn-primary:hover {
-      background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%) !important;
-      border-color: rgba(191, 219, 254, 0.75) !important;
+      background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%) !important;
+      border-color: rgba(186, 230, 253, 0.75) !important;
       box-shadow:
-        0 8px 22px -3px rgba(37, 99, 235, 0.55),
-        0 0 0 1px rgba(59, 130, 246, 0.3),
+        0 8px 22px -3px rgba(2, 132, 199, 0.55),
+        0 0 0 1px rgba(14, 165, 233, 0.3),
         inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
       transform: translateY(-2px);
     }
     .liquid-btn-primary:active {
       transform: translateY(0);
-      box-shadow: 0 2px 8px -2px rgba(37, 99, 235, 0.4) !important;
+      box-shadow: 0 2px 8px -2px rgba(2, 132, 199, 0.4) !important;
     }
 
     .liquid-btn-secondary {
@@ -638,27 +652,27 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
     }
     .group:hover .liquid-btn-secondary {
-      border-color: rgba(147, 197, 253, 0.6) !important;
-      color: #2563EB !important;
+      border-color: rgba(125, 211, 252, 0.6) !important;
+      color: #0284C7 !important;
     }
     html.dark .group:hover .liquid-btn-secondary {
-      border-color: rgba(96, 165, 250, 0.4) !important;
-      color: #60A5FA !important;
+      border-color: rgba(56, 189, 248, 0.4) !important;
+      color: #38BDF8 !important;
     }
     .liquid-btn-secondary:hover,
     .group:hover .liquid-btn-secondary:hover {
-      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
+      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
       color: #FFFFFF !important;
-      border-color: rgba(147, 197, 253, 0.75) !important;
+      border-color: rgba(125, 211, 252, 0.75) !important;
       box-shadow:
-        0 8px 22px -3px rgba(37, 99, 235, 0.55),
-        0 0 0 1px rgba(37, 99, 235, 0.3),
+        0 8px 22px -3px rgba(2, 132, 199, 0.55),
+        0 0 0 1px rgba(2, 132, 199, 0.3),
         inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
       transform: translateY(-2px);
     }
     .liquid-btn-secondary:active {
       transform: translateY(0);
-      box-shadow: 0 2px 8px -2px rgba(37, 99, 235, 0.4) !important;
+      box-shadow: 0 2px 8px -2px rgba(2, 132, 199, 0.4) !important;
     }
 
     .liquid-subtile {
@@ -675,7 +689,7 @@
       border-color: rgba(56, 189, 248, 0.55);
       transform: translateY(-2px);
       box-shadow:
-        0 12px 24px -8px rgba(37, 99, 235, 0.15),
+        0 12px 24px -8px rgba(2, 132, 199, 0.15),
         inset 0 1px 0 rgba(255, 255, 255, 1);
     }
     [data-theme-mode="original"] .liquid-subtile {
@@ -796,10 +810,10 @@
       color: #FFFFFF;
     }
     .pill-opt.active {
-      background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%);
+      background: linear-gradient(180deg, #0EA5E9 0%, #0284C7 100%);
       color: #FFFFFF;
       box-shadow:
-        0 4px 12px -2px rgba(37, 99, 235, 0.55),
+        0 4px 12px -2px rgba(2, 132, 199, 0.55),
         inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
@@ -826,9 +840,9 @@
       );
       --lg-surface-tinted: linear-gradient(
         140deg,
-        rgba(30, 58, 138, 0.35) 0%,
+        rgba(8, 47, 73, 0.35) 0%,
         rgba(15, 23, 42, 0.88) 50%,
-        rgba(30, 58, 138, 0.22) 100%
+        rgba(8, 47, 73, 0.22) 100%
       );
       --lg-border: rgba(255, 255, 255, 0.12);
       --lg-shadow:
@@ -838,7 +852,7 @@
         inset 0 1.5px 0 0 rgba(255, 255, 255, 0.18),
         inset 0 -1px 1px 0 rgba(0, 0, 0, 0.5);
       --lg-shadow-hover:
-        0 26px 55px -12px rgba(37, 99, 235, 0.3),
+        0 26px 55px -12px rgba(2, 132, 199, 0.3),
         0 4px 12px -2px rgba(0, 0, 0, 0.5),
         0 0 0 1px rgba(56, 189, 248, 0.38),
         inset 0 1.5px 0 0 rgba(255, 255, 255, 0.32);
@@ -1011,16 +1025,16 @@
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
     .project-filter-pill:hover {
-      color: #2563EB;
-      border-color: rgba(37, 99, 235, 0.35);
+      color: #0284C7;
+      border-color: rgba(2, 132, 199, 0.35);
       background: rgba(255, 255, 255, 0.95);
       transform: translateY(-1px);
     }
     .project-filter-pill.active {
-      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
-      border-color: #2563EB !important;
+      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
+      border-color: #0284C7 !important;
       color: #FFFFFF !important;
-      box-shadow: 0 4px 14px -2px rgba(37, 99, 235, 0.35) !important;
+      box-shadow: 0 4px 14px -2px rgba(2, 132, 199, 0.35) !important;
     }
     html.dark .project-filter-pill {
       background: rgba(15, 23, 42, 0.65);
@@ -1034,7 +1048,7 @@
       background: rgba(30, 41, 59, 0.8);
     }
     html.dark .project-filter-pill.active {
-      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
+      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
       border-color: #38BDF8 !important;
       color: #FFFFFF !important;
       box-shadow: 0 4px 16px -2px rgba(56, 189, 248, 0.3) !important;
@@ -1049,15 +1063,15 @@
       transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .modal-tab-pill:hover {
-      color: #2563EB;
-      border-color: #93C5FD;
+      color: #0284C7;
+      border-color: #7DD3FC;
       background: #FFFFFF;
     }
     .modal-tab-pill.active {
-      background: #2563EB !important;
-      border-color: #2563EB !important;
+      background: #0284C7 !important;
+      border-color: #0284C7 !important;
       color: #FFFFFF !important;
-      box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.35) !important;
+      box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.35) !important;
     }
     html.dark .modal-tab-pill {
       background: #1E293B;
@@ -1065,15 +1079,15 @@
       color: #94A3B8;
     }
     html.dark .modal-tab-pill:hover {
-      color: #60A5FA;
-      border-color: rgba(96, 165, 250, 0.4);
+      color: #38BDF8;
+      border-color: rgba(56, 189, 248, 0.4);
       background: #334155;
     }
     html.dark .modal-tab-pill.active {
-      background: #2563EB !important;
-      border-color: #60A5FA !important;
+      background: #0284C7 !important;
+      border-color: #38BDF8 !important;
       color: #FFFFFF !important;
-      box-shadow: 0 4px 14px -2px rgba(37, 99, 235, 0.4) !important;
+      box-shadow: 0 4px 14px -2px rgba(2, 132, 199, 0.4) !important;
     }
 
     /* Contact Modal Preset Pills */
@@ -1086,16 +1100,16 @@
       transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .contact-preset-pill:hover {
-      color: #2563EB;
-      border-color: #93C5FD;
+      color: #0284C7;
+      border-color: #7DD3FC;
       background: #FFFFFF;
       transform: translateY(-1px);
     }
     .contact-preset-pill.active {
-      background: #2563EB !important;
-      border-color: #2563EB !important;
+      background: #0284C7 !important;
+      border-color: #0284C7 !important;
       color: #FFFFFF !important;
-      box-shadow: 0 4px 14px -2px rgba(37, 99, 235, 0.35) !important;
+      box-shadow: 0 4px 14px -2px rgba(2, 132, 199, 0.35) !important;
     }
     html.dark .contact-preset-pill {
       background: #1E293B;
@@ -1104,15 +1118,15 @@
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
     }
     html.dark .contact-preset-pill:hover {
-      color: #60A5FA;
-      border-color: rgba(96, 165, 250, 0.4);
+      color: #38BDF8;
+      border-color: rgba(56, 189, 248, 0.4);
       background: #334155;
     }
     html.dark .contact-preset-pill.active {
-      background: #2563EB !important;
-      border-color: #60A5FA !important;
+      background: #0284C7 !important;
+      border-color: #38BDF8 !important;
       color: #FFFFFF !important;
-      box-shadow: 0 4px 16px -2px rgba(37, 99, 235, 0.4) !important;
+      box-shadow: 0 4px 16px -2px rgba(2, 132, 199, 0.4) !important;
     }
 
     /* Project Cards Animated Filter Transition */
@@ -1204,6 +1218,9 @@
 </head>
 <body class="bg-[#F8FAFC] text-[#0F172A] antialiased min-h-screen selection:bg-blue-100 selection:text-blue-900 bg-engineering-grid relative overflow-x-hidden">
 
+  <!-- Floating Engineering Particles Canvas (Dynamic 60fps Motion) -->
+  <canvas id="particles-canvas" class="fixed inset-0 pointer-events-none z-0 w-full h-full" aria-hidden="true"></canvas>
+
   <!-- Architectural Background Guide Lines (CAD Blueprint Drawing Effect) -->
   <div class="fixed inset-0 max-w-7xl mx-auto pointer-events-none z-0 px-6 flex justify-between">
     <div class="w-px h-full bg-slate-200/70 guide-line-draw"></div>
@@ -1218,8 +1235,12 @@
       
       <!-- Brand Logo -->
       <a href="#" class="flex items-center gap-2.5 group">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-b from-blue-500 to-blue-600 text-white flex items-center justify-center font-bold font-display shadow-md shadow-blue-600/30 border border-blue-300/40 group-hover:scale-105 transition-transform">
-          T
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-b from-blue-500 to-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-600/30 border border-blue-300/40 group-hover:scale-105 transition-transform" aria-label="Logo">
+          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
         </div>
         <span class="text-xl md:text-2xl font-bold tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors font-display">
           Tersiqo Alfarezel<span class="text-blue-600">.</span>
@@ -1238,7 +1259,7 @@
       <!-- Desktop Right: Status, Dark Mode Toggle & Liquid Primary CTA -->
       <div class="hidden md:flex items-center gap-3">
         <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full liquid-chip text-xs font-mono font-medium text-slate-700">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           <span>Available for work</span>
         </div>
 
@@ -1279,7 +1300,7 @@
     <div id="mobile-menu" class="hidden md:hidden bg-white/75 backdrop-blur-2xl border-b border-white/85 px-6 py-6 space-y-4 shadow-xl">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2 px-3 py-1.5 rounded-full liquid-chip text-xs font-mono font-medium text-slate-700 w-fit">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           <span>Available for work</span>
         </div>
         <button type="button" onclick="toggleTheme()" class="px-3 py-1.5 rounded-full liquid-chip text-xs font-mono font-semibold flex items-center gap-1.5">
@@ -1299,24 +1320,10 @@
   </header>
 
 
-  <main class="relative z-10 pt-28 md:pt-36">
-
-    <!-- Top Editorial Ticker Bar (Liquid Glass Strip with Cyber Decrypt) -->
-    <div class="max-w-7xl mx-auto px-6 mb-8 animate-load-up delay-100">
-      <div class="flex items-center justify-between py-2.5 px-4 rounded-xl liquid-surface text-[11px] font-mono text-slate-600">
-        <div class="flex items-center gap-2 relative z-10">
-          <span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-ping"></span>
-          <span data-scramble="SYS.SPEC // 2026">SYS.SPEC // 2026</span>
-        </div>
-        <div class="hidden sm:block tracking-wide relative z-10">
-          <span data-scramble="BUSINESS INFORMATION SYSTEMS · ENTERPRISE ARCHITECTURE">BUSINESS INFORMATION SYSTEMS · ENTERPRISE ARCHITECTURE</span>
-        </div>
-        <div class="text-slate-500 font-mono relative z-10">LOC: -7.98°S 112.63°E</div>
-      </div>
-    </div>
+  <main class="relative z-10 pt-20 md:pt-24">
 
     <!-- HERO SECTION (Exact Original Layout × Authentic Liquid Glass) -->
-    <section class="max-w-7xl mx-auto px-6 py-8 md:py-16 relative">
+    <section class="max-w-7xl mx-auto px-6 pt-4 md:pt-8 pb-12 md:pb-20 relative">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
         
         <!-- Hero Left Column -->
@@ -1324,7 +1331,7 @@
           
           <!-- Role Badge: Liquid Glass Capsule -->
           <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl liquid-surface text-xs font-mono font-bold text-slate-800 animate-load-up delay-150">
-            <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse relative z-10"></span>
+            <span class="w-2 h-2 rounded-full bg-blue-600 relative z-10"></span>
             <span class="relative z-10" data-scramble="SYSTEMS ANALYST & FULL-STACK DEVELOPER">SYSTEMS ANALYST &amp; FULL-STACK DEVELOPER</span>
           </div>
 
@@ -1375,7 +1382,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
               </svg>
             </a>
-            <a href="https://docs.google.com/document/d/14TITLV7igBSCtNQ5gUIBgoStcAbhoPpAjeAHnMfLSTQ/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="liquid-surface inline-flex items-center gap-2 px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-slate-800 hover:text-blue-600 rounded-xl group">
+            <a href="./assets/docs/CV_Tersiqo_Alfarezel.pdf" target="_blank" rel="noopener noreferrer" class="liquid-surface inline-flex items-center gap-2 px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-slate-800 hover:text-blue-600 rounded-xl group cursor-pointer">
               <span class="relative z-10">View Resume / CV</span>
               <span class="text-sm relative z-10 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
             </a>
@@ -1490,7 +1497,7 @@
             <div class="space-y-4">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-mono font-bold text-slate-800 uppercase tracking-wider">02 // CURRENT FOCUS</span>
-                <span class="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
               </div>
               <h3 class="text-xl font-bold text-slate-900 font-display">
                 Enterprise SaaS Platforms & Data Warehousing
@@ -2017,13 +2024,22 @@
     <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
       
       <!-- Brand Name -->
-      <a href="#" class="text-lg font-extrabold text-slate-900 tracking-tight font-display hover:text-blue-600 transition-colors">
-        Tersiqo Alfarezel<span class="text-blue-600">.</span>
+      <a href="#" class="flex items-center gap-2 group text-lg font-extrabold text-slate-900 tracking-tight font-display hover:text-blue-600 transition-colors">
+        <div class="w-6 h-6 rounded-md bg-gradient-to-b from-blue-500 to-blue-600 text-white flex items-center justify-center shadow-xs border border-blue-300/40 group-hover:scale-105 transition-transform" aria-hidden="true">
+          <svg class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
+        </div>
+        <span>Tersiqo Alfarezel<span class="text-blue-600">.</span></span>
       </a>
 
       <!-- Social Links & CV with Translucent Liquid Chips -->
       <div class="flex flex-wrap items-center gap-3 text-xs font-bold font-mono">
-        <a href="https://docs.google.com/document/d/14TITLV7igBSCtNQ5gUIBgoStcAbhoPpAjeAHnMfLSTQ/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-blue-50/80 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800/60 text-blue-700 dark:text-blue-300 hover:bg-blue-600 hover:text-white transition-all shadow-2xs">Resume / CV ↗</a>
+        <a href="./assets/docs/CV_Tersiqo_Alfarezel.pdf" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-blue-50/80 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800/60 text-blue-700 dark:text-blue-300 hover:bg-blue-600 hover:text-white transition-all shadow-2xs font-mono font-bold text-xs">
+          Resume / CV ↗
+        </a>
         <a href="https://www.linkedin.com/in/tersiqo" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg liquid-chip text-slate-700 hover:text-blue-600 hover:border-blue-300 transition-all">LinkedIn</a>
         <a href="https://github.com/tersiqo" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg liquid-chip text-slate-700 hover:text-blue-600 hover:border-blue-300 transition-all">GitHub</a>
         <a href="https://instagram.com/tersiqo" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg liquid-chip text-slate-700 hover:text-blue-600 hover:border-blue-300 transition-all">Instagram</a>
@@ -2230,7 +2246,7 @@
               ⚡ DIRECT DISPATCH
             </span>
             <span class="text-xs font-mono font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
               Fast Response (&lt; 24h)
             </span>
           </div>
