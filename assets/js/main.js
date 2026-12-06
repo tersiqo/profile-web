@@ -180,19 +180,19 @@ document.addEventListener('DOMContentLoaded', () => {
       gallery: [
         { title: '▶ Promo Video (60s)', src: './assets/videos/rentalbase-promo.mp4', type: 'video', poster: './assets/images/rentalbase/rentalbase_promo_thumb.webp' },
         { title: 'Monitor Workspace', src: './assets/images/rentalbase_mockup.png' },
-        { title: 'Admin Dashboard', src: './assets/images/rentalbase/rentalbase_dashboard.png' },
-        { title: 'Official Landing Page', src: './assets/images/rentalbase/rentalbase_landing.png' },
-        { title: 'Tenant Catalog', src: './assets/images/rentalbase/rentalbase_catalog.png' },
-        { title: 'Product Detail & Booking', src: './assets/images/rentalbase/rentalbase_product_detail.png' },
-        { title: 'Return & Penalty Modal', src: './assets/images/rentalbase/rentalbase_return_popup.png' },
-        { title: 'Master Orders List', src: './assets/images/rentalbase/rentalbase_orders.png' },
-        { title: 'Tenant Management', src: './assets/images/rentalbase/rentalbase_tenants.png' },
-        { title: 'Tenant Onboarding', src: './assets/images/rentalbase/rentalbase_tenant_requests.png' },
-        { title: 'Storefront Theme Setup', src: './assets/images/rentalbase/rentalbase_store_setup.png' },
-        { title: 'Storefront Info Setup', src: './assets/images/rentalbase/rentalbase_store_info.png' },
-        { title: 'Customer Order Detail', src: './assets/images/rentalbase/rentalbase_customer_order.png' },
-        { title: 'Authentication & Security', src: './assets/images/rentalbase/rentalbase_login.png' },
-        { title: 'Design System & Palette', src: './assets/images/rentalbase/rentalbase_style_guide.png' }
+        { title: 'Admin Dashboard', src: './assets/images/rentalbase/rentalbase_dashboard.webp' },
+        { title: 'Official Landing Page', src: './assets/images/rentalbase/rentalbase_landing.webp' },
+        { title: 'Tenant Catalog', src: './assets/images/rentalbase/rentalbase_catalog.webp' },
+        { title: 'Product Detail & Booking', src: './assets/images/rentalbase/rentalbase_product_detail.webp' },
+        { title: 'Return & Penalty Modal', src: './assets/images/rentalbase/rentalbase_return_popup.webp' },
+        { title: 'Master Orders List', src: './assets/images/rentalbase/rentalbase_orders.webp' },
+        { title: 'Tenant Management', src: './assets/images/rentalbase/rentalbase_tenants.webp' },
+        { title: 'Tenant Onboarding', src: './assets/images/rentalbase/rentalbase_tenant_requests.webp' },
+        { title: 'Storefront Theme Setup', src: './assets/images/rentalbase/rentalbase_store_setup.webp' },
+        { title: 'Storefront Info Setup', src: './assets/images/rentalbase/rentalbase_store_info.webp' },
+        { title: 'Customer Order Detail', src: './assets/images/rentalbase/rentalbase_customer_order.webp' },
+        { title: 'Authentication & Security', src: './assets/images/rentalbase/rentalbase_login.webp' },
+        { title: 'Design System & Palette', src: './assets/images/rentalbase/rentalbase_style_guide.webp' }
       ],
       description: 'Mid-tier equipment rental businesses suffer persistent revenue leakage due to booking overlaps, untracked late penalties, and convoluted multi-branch data isolation. RentalBase was engineered as a high-reliability, multi-tenant SaaS platform empowering rental proprietors to manage custom storefronts and backend logistics with automated inventory controls.',
       features: [
@@ -277,7 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const safePoster = (item.poster || data.videoPoster || data.image || '').replace(/'/g, "\\'");
         return `
         <button type="button" onclick="switchModalPreview('${item.src}', '${safeTitle}', '${isVideo ? 'video' : 'image'}', '${safePoster}', ${isVideo})" class="group relative rounded-lg overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-slate-900 aspect-video hover:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all text-left">
-          <img src="${thumbSrc}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          <img src="${thumbSrc}" alt="${item.title}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
           <div class="absolute inset-0 bg-slate-950/30 group-hover:bg-slate-950/15 transition-colors"></div>
           ${isVideo ? `<div class="absolute inset-0 flex items-center justify-center"><span class="w-7 h-7 rounded-full bg-white/90 text-slate-900 flex items-center justify-center text-xs shadow-md pl-0.5">▶</span></div>` : ''}
           <span class="absolute bottom-1 left-1.5 right-1.5 text-[10px] font-mono text-white truncate drop-shadow-sm font-semibold">${item.title}</span>
