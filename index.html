@@ -2096,7 +2096,13 @@
       <!-- Main Showcase Image / Video Preview -->
       <div class="relative w-full h-[380px] sm:h-[460px] md:h-[500px] rounded-2xl overflow-hidden bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 shadow-inner group flex items-center justify-center p-2 sm:p-4">
         <img id="modal-img" src="" alt="Project Preview" class="max-h-full max-w-full h-auto w-auto object-contain rounded-lg shadow-sm transition-all duration-300">
-        <video id="modal-video" controls playsinline preload="metadata" class="hidden max-h-full max-w-full w-auto h-auto rounded-lg shadow-sm bg-black"></video>
+        <video id="modal-video" controls playsinline preload="none" class="hidden max-h-full max-w-full w-auto h-auto rounded-lg shadow-sm bg-black"></video>
+        <button id="modal-video-play-btn" type="button" class="hidden absolute inset-0 flex items-center justify-center bg-slate-950/20 hover:bg-slate-950/30 transition-colors cursor-pointer group/play focus:outline-none">
+          <span class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-white/95 text-slate-900 font-mono text-xs sm:text-sm font-bold shadow-xl border border-slate-200/80 group-hover/play:scale-105 transition-transform">
+            <span class="w-7 h-7 rounded-full bg-sky-600 text-white flex items-center justify-center pl-0.5 text-xs">▶</span>
+            <span>Play Promo Video (60s)</span>
+          </span>
+        </button>
         <div id="modal-img-caption" class="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur-md text-white px-3 py-1 rounded-lg text-xs font-mono border border-white/10 pointer-events-none"></div>
       </div>
 

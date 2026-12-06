@@ -456,27 +456,43 @@ document.addEventListener('DOMContentLoaded', () => {
   window.switchModalPreview = function(src, caption, type = 'image', poster = '', autoplay = false) {
     const mainImg = document.getElementById('modal-img');
     const mainVideo = document.getElementById('modal-video');
+    const playBtn = document.getElementById('modal-video-play-btn');
     const captionEl = document.getElementById('modal-img-caption');
 
     if (type === 'video' && mainVideo) {
-      mainImg.classList.add('hidden');
-      mainVideo.classList.remove('hidden');
-      if (captionEl) captionEl.classList.add('hidden');
-      if (poster) {
-        mainVideo.setAttribute('poster', poster);
-      } else {
-        mainVideo.removeAttribute('poster');
-      }
-      if (mainVideo.getAttribute('src') !== src) {
-        mainVideo.src = src;
-      }
       if (autoplay) {
+        mainImg.classList.add('hidden');
+        if (playBtn) playBtn.classList.add('hidden');
+        if (captionEl) captionEl.classList.add('hidden');
+        mainVideo.classList.remove('hidden');
+        if (poster) {
+          mainVideo.setAttribute('poster', poster);
+        } else {
+          mainVideo.removeAttribute('poster');
+        }
+        if (mainVideo.getAttribute('src') !== src) {
+          mainVideo.src = src;
+        }
         playModalVideo(mainVideo);
+      } else {
+        resetModalVideo(mainVideo);
+        mainVideo.classList.add('hidden');
+        mainImg.classList.remove('hidden');
+        mainImg.src = poster || src;
+        if (playBtn) {
+          playBtn.classList.remove('hidden');
+          playBtn.onclick = () => window.switchModalPreview(src, caption, 'video', poster, true);
+        }
+        if (captionEl) captionEl.classList.remove('hidden');
       }
     } else {
       if (mainVideo) {
         resetModalVideo(mainVideo);
         mainVideo.classList.add('hidden');
+      }
+      if (playBtn) {
+        playBtn.classList.add('hidden');
+        playBtn.onclick = null;
       }
       mainImg.classList.remove('hidden');
       mainImg.src = src;
@@ -511,6 +527,11 @@ document.addEventListener('DOMContentLoaded', () => {
   function closeModal() {
     if (!modal) return;
     resetModalVideo(document.getElementById('modal-video'));
+    const playBtn = document.getElementById('modal-video-play-btn');
+    if (playBtn) {
+      playBtn.classList.add('hidden');
+      playBtn.onclick = null;
+    }
     modal.classList.add('hidden');
     modal.classList.remove('flex');
     document.body.style.overflow = 'auto';
