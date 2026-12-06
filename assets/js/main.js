@@ -364,9 +364,9 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.classList.add('flex');
     document.body.style.overflow = 'hidden';
 
-    // Main Preview Image / Video & Caption (after modal is visible for reliable autoplay)
+    // Main Preview Image / Video & Caption (no autoplay on modal open for smooth scrolling)
     if (data.video) {
-      window.switchModalPreview(data.video, data.caption || data.title, 'video', data.videoPoster || data.image || '', true);
+      window.switchModalPreview(data.video, data.caption || data.title, 'video', data.videoPoster || data.image || '', false);
     } else {
       window.switchModalPreview(data.image, data.caption || data.title, 'image');
     }
