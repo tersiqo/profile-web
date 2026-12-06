@@ -174,8 +174,11 @@ document.addEventListener('DOMContentLoaded', () => {
       client: 'RentalBase SaaS Ecosystem',
       architecture: 'Multi-Tenant Modular Monolith with Docker',
       image: './assets/images/rentalbase_mockup.png',
-      caption: 'RentalBase Desktop Workspace Mockup',
+      video: './assets/videos/rentalbase-promo.mp4',
+      videoPoster: './assets/images/rentalbase/rentalbase_promo_thumb.webp',
+      caption: 'RentalBase Product Promo Video (60s)',
       gallery: [
+        { title: '▶ Promo Video (60s)', src: './assets/videos/rentalbase-promo.mp4', type: 'video', poster: './assets/images/rentalbase/rentalbase_promo_thumb.webp' },
         { title: 'Monitor Workspace', src: './assets/images/rentalbase_mockup.png' },
         { title: 'Admin Dashboard', src: './assets/images/rentalbase/rentalbase_dashboard.png' },
         { title: 'Official Landing Page', src: './assets/images/rentalbase/rentalbase_landing.png' },
@@ -261,25 +264,26 @@ document.addEventListener('DOMContentLoaded', () => {
       demoBtn.classList.add('hidden');
     }
 
-    // Main Preview Image & Caption
-    const mainImg = document.getElementById('modal-img');
-    const captionEl = document.getElementById('modal-img-caption');
-    mainImg.src = data.image;
-    captionEl.textContent = data.caption || data.title;
-
-    // Interactive Screenshots Gallery
+    // Interactive Screenshots & Video Gallery
     const gallerySection = document.getElementById('modal-gallery-section');
     const galleryContainer = document.getElementById('modal-gallery');
     
     if (data.gallery && data.gallery.length > 0) {
       gallerySection.classList.remove('hidden');
-      galleryContainer.innerHTML = data.gallery.map((item, idx) => `
-        <button type="button" onclick="switchModalPreview('${item.src}', '${item.title.replace(/'/g, "\\'")}')" class="group relative rounded-lg overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-slate-900 aspect-video hover:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all text-left">
-          <img src="${item.src}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-          <div class="absolute inset-0 bg-slate-950/25 group-hover:bg-transparent transition-colors"></div>
+      galleryContainer.innerHTML = data.gallery.map((item) => {
+        const isVideo = item.type === 'video';
+        const thumbSrc = isVideo ? (item.poster || data.videoPoster || data.image) : item.src;
+        const safeTitle = item.title.replace(/'/g, "\\'");
+        const safePoster = (item.poster || data.videoPoster || data.image || '').replace(/'/g, "\\'");
+        return `
+        <button type="button" onclick="switchModalPreview('${item.src}', '${safeTitle}', '${isVideo ? 'video' : 'image'}', '${safePoster}', ${isVideo})" class="group relative rounded-lg overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-slate-900 aspect-video hover:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all text-left">
+          <img src="${thumbSrc}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          <div class="absolute inset-0 bg-slate-950/30 group-hover:bg-slate-950/15 transition-colors"></div>
+          ${isVideo ? `<div class="absolute inset-0 flex items-center justify-center"><span class="w-7 h-7 rounded-full bg-white/90 text-slate-900 flex items-center justify-center text-xs shadow-md pl-0.5">▶</span></div>` : ''}
           <span class="absolute bottom-1 left-1.5 right-1.5 text-[10px] font-mono text-white truncate drop-shadow-sm font-semibold">${item.title}</span>
         </button>
-      `).join('');
+      `;
+      }).join('');
     } else {
       gallerySection.classList.add('hidden');
     }
@@ -359,6 +363,13 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.classList.remove('hidden');
     modal.classList.add('flex');
     document.body.style.overflow = 'hidden';
+
+    // Main Preview Image / Video & Caption (after modal is visible for reliable autoplay)
+    if (data.video) {
+      window.switchModalPreview(data.video, data.caption || data.title, 'video', data.videoPoster || data.image || '', true);
+    } else {
+      window.switchModalPreview(data.image, data.caption || data.title, 'image');
+    }
   };
 
   // Switch Modal Tabs (Overview vs System Architecture)
@@ -423,11 +434,56 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  window.switchModalPreview = function(src, caption) {
+  function resetModalVideo(videoEl) {
+    if (!videoEl) return;
+    videoEl.pause();
+    videoEl.muted = false;
+    videoEl.removeAttribute('src');
+    videoEl.load();
+  }
+
+  function playModalVideo(videoEl) {
+    if (!videoEl) return;
+    const playPromise = videoEl.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        videoEl.muted = true;
+        videoEl.play().catch(() => {});
+      });
+    }
+  }
+
+  window.switchModalPreview = function(src, caption, type = 'image', poster = '', autoplay = false) {
     const mainImg = document.getElementById('modal-img');
+    const mainVideo = document.getElementById('modal-video');
     const captionEl = document.getElementById('modal-img-caption');
-    mainImg.src = src;
-    captionEl.textContent = caption;
+
+    if (type === 'video' && mainVideo) {
+      mainImg.classList.add('hidden');
+      mainVideo.classList.remove('hidden');
+      if (captionEl) captionEl.classList.add('hidden');
+      if (poster) {
+        mainVideo.setAttribute('poster', poster);
+      } else {
+        mainVideo.removeAttribute('poster');
+      }
+      if (mainVideo.getAttribute('src') !== src) {
+        mainVideo.src = src;
+      }
+      if (autoplay) {
+        playModalVideo(mainVideo);
+      }
+    } else {
+      if (mainVideo) {
+        resetModalVideo(mainVideo);
+        mainVideo.classList.add('hidden');
+      }
+      mainImg.classList.remove('hidden');
+      mainImg.src = src;
+      if (captionEl) captionEl.classList.remove('hidden');
+    }
+
+    if (captionEl) captionEl.textContent = caption;
   };
 
   if (modalClose) {
@@ -454,6 +510,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function closeModal() {
     if (!modal) return;
+    resetModalVideo(document.getElementById('modal-video'));
     modal.classList.add('hidden');
     modal.classList.remove('flex');
     document.body.style.overflow = 'auto';
